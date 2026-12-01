@@ -47,13 +47,13 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200 bg-white/95 backdrop-blur-md shadow-xs">
+    <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#16151b]/75 backdrop-blur-xl shadow-lg">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Mobile Menu Button */}
         <div className="flex items-center gap-2 lg:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="rounded-xl border border-zinc-300 border-b-[2px] border-b-zinc-400 bg-zinc-100 p-2 text-zinc-800 transition-all hover:bg-zinc-200 active:translate-y-[1px]"
+            className="rounded-xl border border-white/15 border-b-[2px] border-b-black/40 bg-white/10 p-2 text-zinc-100 transition-all hover:bg-white/15 active:translate-y-[1px]"
             aria-label="Ouvrir le menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -75,7 +75,7 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
             )}
           </div>
           <div>
-            <span className="block text-xs sm:text-sm font-black tracking-tight text-zinc-900 transition-colors">
+            <span className="block text-xs sm:text-sm font-black tracking-tight text-white transition-colors">
               {companyName}
             </span>
           </div>
@@ -93,10 +93,10 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all duration-150 active:translate-y-[1px] ${
                     active
                       ? "border-blue-500 border-b-[3px] border-b-blue-800 bg-blue-600 text-white"
-                      : "border-zinc-300 border-b-[3px] border-b-zinc-400 bg-zinc-100 text-zinc-900 hover:border-blue-500/60 hover:bg-zinc-200"
+                      : "border-white/15 border-b-[3px] border-b-black/40 bg-white/10 text-zinc-100 hover:border-blue-400/50 hover:bg-white/15 hover:text-white"
                   }`}
                 >
-                  <Cpu className={`h-3.5 w-3.5 ${active ? "text-blue-100" : "text-blue-600"}`} />
+                  <Cpu className={`h-3.5 w-3.5 ${active ? "text-blue-100" : "text-blue-400"}`} />
                   <span>{link.label}</span>
                 </Link>
               );
@@ -108,13 +108,13 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
                 href={link.href}
                 className={`relative inline-flex items-center px-3 py-1.5 text-xs sm:text-sm font-semibold transition-colors ${
                   active
-                    ? "text-zinc-950 font-bold"
-                    : "text-zinc-600 hover:text-zinc-950"
+                    ? "text-white font-bold"
+                    : "text-zinc-300 hover:text-white"
                 }`}
               >
                 <span>{link.label}</span>
                 {active && (
-                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-blue-600" />
+                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-blue-500" />
                 )}
               </Link>
             );
@@ -131,13 +131,13 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher un GPU, CPU..."
               aria-label="Rechercher un produit"
-              className="h-9 w-48 lg:w-56 rounded-xl border border-zinc-200 bg-zinc-100 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-500 focus:border-blue-500 focus:bg-white focus:outline-none transition-colors"
+              className="h-9 w-48 lg:w-56 rounded-xl border border-white/15 bg-white/10 pl-8 pr-3 text-xs text-white placeholder:text-zinc-400 focus:border-blue-500 focus:bg-white/15 focus:outline-none transition-colors"
             />
           </form>
 
           <Link
             href="/account/orders"
-            className="rounded-xl border border-zinc-300 border-b-[2px] border-b-zinc-400 bg-zinc-100 p-2 text-zinc-800 transition-all hover:border-blue-500/50 hover:bg-zinc-200 hover:text-zinc-950 active:translate-y-[1px]"
+            className="rounded-xl border border-white/15 border-b-[2px] border-b-black/40 bg-white/10 p-2 text-zinc-200 transition-all hover:border-blue-400/50 hover:bg-white/15 hover:text-white active:translate-y-[1px]"
             title="Mon Compte & Commandes"
           >
             <User className="h-4 w-4" />
@@ -151,7 +151,7 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
           >
             <ShoppingBag className="h-4 w-4" />
             {totalItems > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-zinc-900 px-1 text-[9px] font-black text-white shadow-xs">
+              <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[9px] font-black text-zinc-950 shadow-xs">
                 {totalItems}
               </span>
             )}
