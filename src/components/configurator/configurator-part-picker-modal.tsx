@@ -39,7 +39,7 @@ export function ConfiguratorPartPickerModal({
         {/* En-tête de la modale */}
         <div className="flex items-center justify-between border-b border-slate-100 p-5 sm:p-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
               Composants disponibles
             </span>
             <h2 className="text-lg font-black text-slate-900 sm:text-xl">
@@ -65,7 +65,7 @@ export function ConfiguratorPartPickerModal({
               placeholder={`Rechercher un modèle de ${slot.shortName}...`}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-hidden"
+              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-hidden"
               autoFocus
             />
           </div>
@@ -95,8 +95,8 @@ export function ConfiguratorPartPickerModal({
                   key={part.variantId}
                   className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 rounded-2xl border p-4 transition-all ${
                     isSelected
-                      ? "border-blue-600 bg-blue-50/40 ring-2 ring-blue-500/20"
-                      : "border-slate-200/90 bg-white hover:border-blue-300 hover:shadow-xs"
+                      ? "border-emerald-600 bg-emerald-50/40 ring-2 ring-emerald-500/20"
+                      : "border-slate-200/90 bg-white hover:border-emerald-300 hover:shadow-xs"
                   }`}
                 >
                   <div className="flex items-center gap-3.5 flex-1 min-w-0">
@@ -133,7 +133,7 @@ export function ConfiguratorPartPickerModal({
                       {/* Specs */}
                       <div className="mt-1 flex flex-wrap items-center gap-1.5">
                         {part.specs.socket && (
-                          <span className="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
+                          <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
                             Socket {part.specs.socket}
                           </span>
                         )}
@@ -191,8 +191,8 @@ export function ConfiguratorPartPickerModal({
                       }}
                       className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
                         isSelected
-                          ? "bg-blue-600 text-white"
-                          : "bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white"
+                          ? "bg-emerald-600 text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-emerald-600 hover:text-white"
                       }`}
                     >
                       {isSelected ? (

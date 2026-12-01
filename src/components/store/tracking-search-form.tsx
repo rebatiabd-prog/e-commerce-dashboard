@@ -43,7 +43,7 @@ export function TrackingSearchForm({
     <div className="w-full max-w-2xl mx-auto">
       <form
         onSubmit={handleSubmit}
-        className="relative flex items-center rounded-2xl border-2 border-slate-200 bg-white p-1.5 shadow-sm transition-all focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-100"
+        className="relative flex items-center rounded-2xl border-2 border-slate-200 bg-white p-1.5 shadow-sm transition-all focus-within:border-emerald-600 focus-within:ring-4 focus-within:ring-emerald-100"
       >
         <Search className="ml-3.5 h-5 w-5 text-slate-400 shrink-0" />
         <input
@@ -57,7 +57,7 @@ export function TrackingSearchForm({
         <button
           type="submit"
           disabled={isLoading || !query.trim()}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-blue-700 disabled:opacity-50"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-emerald-700 disabled:opacity-50"
         >
           {isLoading ? (
             <>
@@ -76,14 +76,14 @@ export function TrackingSearchForm({
         <button
           type="button"
           onClick={() => handleQuickExample("ORD-20261127-DZ01")}
-          className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+          className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600 transition-colors"
         >
           ORD-20261127-DZ01
         </button>
         <button
           type="button"
           onClick={() => handleQuickExample("0550123456")}
-          className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+          className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600 transition-colors"
         >
           0550 12 34 56
         </button>

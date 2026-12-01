@@ -76,7 +76,7 @@ export function BentoShowcase({
       {/* Carte Vedette Gauche (Hero Bento Card - Image Plein Cadre) */}
       <Link
         href={heroItem.href}
-        className="group relative flex min-h-[340px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl border border-[#3f3d4b] bg-[#1c1b22] p-6 sm:p-8 lg:col-span-7 transition-all duration-300 hover:border-blue-500/60 hover:shadow-2xl"
+        className="group relative flex min-h-[340px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl border border-[#3f3d4b] bg-[#1c1b22] p-6 sm:p-8 lg:col-span-7 transition-all duration-300 hover:border-emerald-500/60 hover:shadow-2xl"
       >
         <Image
           src={heroItem.image}
@@ -94,7 +94,7 @@ export function BentoShowcase({
           {/* Badges du haut */}
           <div className="flex flex-wrap items-center gap-2">
             {heroItem.badge && (
-              <span className="inline-flex items-center rounded-full bg-blue-600 px-3 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md">
+              <span className="inline-flex items-center rounded-full bg-emerald-600 px-3 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-white shadow-md">
                 {heroItem.badge}
               </span>
             )}
@@ -112,7 +112,7 @@ export function BentoShowcase({
               <p className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 {heroItem.price}
               </p>
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-black/50 px-4 py-2 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition-colors group-hover:border-blue-400 group-hover:bg-blue-600">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-black/50 px-4 py-2 text-xs sm:text-sm font-bold text-white backdrop-blur-md transition-colors group-hover:border-emerald-400 group-hover:bg-emerald-600">
                 <span>Voir le produit</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -127,7 +127,7 @@ export function BentoShowcase({
           <Link
             key={item.id}
             href={item.href}
-            className="group relative flex min-h-[200px] sm:min-h-[210px] flex-col justify-between overflow-hidden rounded-2xl border border-[#3f3d4b] bg-[#1c1b22] p-5 transition-all duration-300 hover:border-blue-500/60 hover:shadow-xl"
+            className="group relative flex min-h-[200px] sm:min-h-[210px] flex-col justify-between overflow-hidden rounded-2xl border border-[#3f3d4b] bg-[#1c1b22] p-5 transition-all duration-300 hover:border-emerald-500/60 hover:shadow-xl"
           >
             <Image
               src={item.image}
@@ -150,7 +150,7 @@ export function BentoShowcase({
             {/* Barre basse : Titre + Prix + Bouton flèche */}
             <div className="relative z-10 mt-auto flex items-end justify-between gap-3 pt-10">
               <div className="min-w-0 flex-1">
-                <h4 className="text-xs font-black uppercase tracking-tight text-white line-clamp-2 leading-tight group-hover:text-blue-300 transition-colors">
+                <h4 className="text-xs font-black uppercase tracking-tight text-white line-clamp-2 leading-tight group-hover:text-emerald-300 transition-colors">
                   {item.title}
                 </h4>
                 <p className="mt-1.5 text-xs sm:text-sm font-black text-white">
@@ -158,7 +158,7 @@ export function BentoShowcase({
                 </p>
               </div>
 
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-md transition-all duration-200 group-hover:border-blue-400 group-hover:bg-blue-600 group-hover:scale-110">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-md transition-all duration-200 group-hover:border-emerald-400 group-hover:bg-emerald-600 group-hover:scale-110">
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </div>
             </div>

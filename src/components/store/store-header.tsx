@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCartStore } from "@/lib/store/cart.store";
-import { ShoppingBag, Menu, X, User, Cpu, Search } from "lucide-react";
+import { ShoppingBag, Menu, X, User, Cpu, Search, Truck } from "lucide-react";
 import type { StoreSettingsData } from "@/lib/services/settings.service";
 
 interface StoreHeaderProps {
@@ -48,6 +48,13 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#16151b]/75 backdrop-blur-xl shadow-lg">
+      {/* Bandeau d'annonce au-dessus de la navbar */}
+      <div className="bg-emerald-600 px-4 py-1.5 text-center text-[11px] font-bold tracking-wide text-white">
+        <span className="inline-flex items-center justify-center gap-1.5">
+          <Truck className="h-3.5 w-3.5" />
+          <span>Livraison Express 58 Wilayas &bull; Paiement à la livraison (COD)</span>
+        </span>
+      </div>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Mobile Menu Button */}
         <div className="flex items-center gap-2 lg:hidden">
@@ -62,7 +69,7 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
 
         {/* Brand Logo - Compact & Raffiné */}
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="relative flex h-8 w-8 sm:h-8.5 sm:w-8.5 items-center justify-center overflow-hidden rounded-xl bg-linear-to-tr from-blue-600 via-indigo-600 to-sky-500 text-white shadow-md border border-white/20 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative flex h-8 w-8 sm:h-8.5 sm:w-8.5 items-center justify-center overflow-hidden rounded-xl bg-linear-to-tr from-emerald-600 via-indigo-600 to-sky-500 text-white shadow-md border border-white/20 transition-transform duration-300 group-hover:scale-105">
             {logoUrl ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
@@ -92,11 +99,11 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
                   href={link.href}
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all duration-150 active:translate-y-[1px] ${
                     active
-                      ? "border-blue-500 border-b-[3px] border-b-blue-800 bg-blue-600 text-white"
-                      : "border-white/15 border-b-[3px] border-b-black/40 bg-white/10 text-zinc-100 hover:border-blue-400/50 hover:bg-white/15 hover:text-white"
+                      ? "border-emerald-500 border-b-[3px] border-b-emerald-800 bg-emerald-600 text-white"
+                      : "border-white/15 border-b-[3px] border-b-black/40 bg-white/10 text-zinc-100 hover:border-emerald-400/50 hover:bg-white/15 hover:text-white"
                   }`}
                 >
-                  <Cpu className={`h-3.5 w-3.5 ${active ? "text-blue-100" : "text-blue-400"}`} />
+                  <Cpu className={`h-3.5 w-3.5 ${active ? "text-emerald-100" : "text-emerald-400"}`} />
                   <span>{link.label}</span>
                 </Link>
               );
@@ -114,7 +121,7 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
               >
                 <span>{link.label}</span>
                 {active && (
-                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-blue-500" />
+                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-emerald-500" />
                 )}
               </Link>
             );
@@ -131,13 +138,13 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher un GPU, CPU..."
               aria-label="Rechercher un produit"
-              className="h-9 w-48 lg:w-56 rounded-xl border border-white/15 bg-white/10 pl-8 pr-3 text-xs text-white placeholder:text-zinc-400 focus:border-blue-500 focus:bg-white/15 focus:outline-none transition-colors"
+              className="h-9 w-48 lg:w-56 rounded-xl border border-white/15 bg-white/10 pl-8 pr-3 text-xs text-white placeholder:text-zinc-400 focus:border-emerald-500 focus:bg-white/15 focus:outline-none transition-colors"
             />
           </form>
 
           <Link
             href="/account/orders"
-            className="rounded-xl border border-white/15 border-b-[2px] border-b-black/40 bg-white/10 p-2 text-zinc-200 transition-all hover:border-blue-400/50 hover:bg-white/15 hover:text-white active:translate-y-[1px]"
+            className="rounded-xl border border-white/15 border-b-[2px] border-b-black/40 bg-white/10 p-2 text-zinc-200 transition-all hover:border-emerald-400/50 hover:bg-white/15 hover:text-white active:translate-y-[1px]"
             title="Mon Compte & Commandes"
           >
             <User className="h-4 w-4" />
@@ -146,7 +153,7 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
           {/* Bouton Panier Tactile avec Badge Réactif */}
           <button
             onClick={openCart}
-            className="relative flex items-center justify-center rounded-xl border border-blue-500 border-b-[2px] border-b-blue-800 bg-blue-600 p-2 text-white shadow-sm transition-all hover:bg-blue-500 active:translate-y-[1px] cursor-pointer"
+            className="relative flex items-center justify-center rounded-xl border border-emerald-500 border-b-[2px] border-b-emerald-800 bg-emerald-600 p-2 text-white shadow-sm transition-all hover:bg-emerald-500 active:translate-y-[1px] cursor-pointer"
             aria-label="Voir le panier"
           >
             <ShoppingBag className="h-4 w-4" />
@@ -171,7 +178,7 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Rechercher un GPU, CPU..."
                 aria-label="Rechercher un produit"
-                className="h-9 w-full rounded-xl border border-[#3f3d4b] bg-[#222128] pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+                className="h-9 w-full rounded-xl border border-[#3f3d4b] bg-[#222128] pl-8 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
               />
             </form>
             <nav className="space-y-1">
@@ -184,7 +191,7 @@ export function StoreHeader({ settings }: StoreHeaderProps) {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
                       active
-                        ? "bg-blue-600/30 text-white border border-blue-400/40"
+                        ? "bg-emerald-600/30 text-white border border-emerald-400/40"
                         : "text-slate-300 hover:bg-white/10 hover:text-white"
                     }`}
                   >

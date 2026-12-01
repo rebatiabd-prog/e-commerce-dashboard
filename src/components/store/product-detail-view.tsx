@@ -126,7 +126,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
         {/* Prix Réactif */}
         <div className="mt-4 flex items-baseline gap-3">
-          <span className="text-3xl font-black tracking-tight text-blue-600">
+          <span className="text-3xl font-black tracking-tight text-emerald-600">
             {formatPrice(currentPriceInCents)}
           </span>
           <span className="text-xs font-semibold text-slate-400">TTC &bull; En espèces à la livraison</span>
@@ -180,7 +180,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                     onClick={() => handleSelectVariant(v)}
                     className={`relative flex flex-col items-start rounded-xl border p-3 text-left transition-all cursor-pointer ${
                       isSelected
-                        ? "border-blue-600 bg-blue-50/80 text-blue-950 shadow-xs ring-2 ring-blue-500/20"
+                        ? "border-emerald-600 bg-emerald-50/80 text-emerald-950 shadow-xs ring-2 ring-emerald-500/20"
                         : "border-slate-200 bg-white text-slate-800 hover:border-slate-300"
                     } ${vOutOfStock ? "opacity-60" : ""}`}
                   >
@@ -195,7 +195,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                         />
                       )}
                     </div>
-                    <span className={`mt-1 text-[11px] ${isSelected ? "text-blue-700 font-semibold" : "text-slate-500"}`}>
+                    <span className={`mt-1 text-[11px] ${isSelected ? "text-emerald-700 font-semibold" : "text-slate-500"}`}>
                       {formatPrice(v.priceInCents)} &bull; {vOutOfStock ? "Épuisé" : `${v.stock} dispo`}
                     </span>
                   </button>
@@ -236,7 +236,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 ? "cursor-not-allowed bg-slate-200 text-slate-400"
                 : addedAnimation
                 ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/20"
-                : "bg-blue-600 text-white shadow-md shadow-blue-500/20 hover:bg-blue-700 hover:shadow-lg active:scale-95"
+                : "bg-emerald-600 text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-700 hover:shadow-lg active:scale-95"
             }`}
           >
             <ShoppingBag className="h-4 w-4" />
@@ -251,7 +251,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         {/* Engagements Réassurance */}
         <div className="mt-8 grid grid-cols-3 gap-2 border-t border-slate-200/80 pt-6 text-center text-[11px] text-slate-500">
           <div className="flex flex-col items-center gap-1">
-            <Truck className="h-4 w-4 text-blue-600" />
+            <Truck className="h-4 w-4 text-emerald-600" />
             <span className="font-semibold text-slate-700">58 Wilayas</span>
           </div>
           <div className="flex flex-col items-center gap-1">

@@ -68,7 +68,7 @@ export function ProductCarousel({ products, badge = "Nouveau" }: ProductCarousel
           disabled={!canScrollLeft}
           className={`flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 transition-all ${
             canScrollLeft
-              ? "bg-white text-slate-800 shadow-sm hover:border-blue-500 hover:text-blue-600 active:scale-95 cursor-pointer"
+              ? "bg-white text-slate-800 shadow-sm hover:border-emerald-500 hover:text-emerald-600 active:scale-95 cursor-pointer"
               : "bg-slate-50 text-slate-300 cursor-not-allowed"
           }`}
           aria-label="Défiler vers la gauche"
@@ -80,7 +80,7 @@ export function ProductCarousel({ products, badge = "Nouveau" }: ProductCarousel
           disabled={!canScrollRight}
           className={`flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 transition-all ${
             canScrollRight
-              ? "bg-white text-slate-800 shadow-sm hover:border-blue-500 hover:text-blue-600 active:scale-95 cursor-pointer"
+              ? "bg-white text-slate-800 shadow-sm hover:border-emerald-500 hover:text-emerald-600 active:scale-95 cursor-pointer"
               : "bg-slate-50 text-slate-300 cursor-not-allowed"
           }`}
           aria-label="Défiler vers la droite"
@@ -93,9 +93,9 @@ export function ProductCarousel({ products, badge = "Nouveau" }: ProductCarousel
       <button
         onClick={() => scroll("left")}
         disabled={!canScrollLeft}
-        className={`hidden sm:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-blue-500/40 bg-[#1e153d]/90 text-white shadow-xl backdrop-blur-md transition-all duration-200 ${
+        className={`hidden sm:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-emerald-500/40 bg-[#1e153d]/90 text-white shadow-xl backdrop-blur-md transition-all duration-200 ${
           canScrollLeft
-            ? "opacity-100 hover:border-blue-400 hover:bg-blue-600 hover:scale-105 active:scale-95 cursor-pointer"
+            ? "opacity-100 hover:border-emerald-400 hover:bg-emerald-600 hover:scale-105 active:scale-95 cursor-pointer"
             : "opacity-0 pointer-events-none"
         }`}
         aria-label="Précédent"
@@ -122,9 +122,9 @@ export function ProductCarousel({ products, badge = "Nouveau" }: ProductCarousel
       <button
         onClick={() => scroll("right")}
         disabled={!canScrollRight}
-        className={`hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-blue-500/40 bg-[#1e153d]/90 text-white shadow-xl backdrop-blur-md transition-all duration-200 ${
+        className={`hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full border border-emerald-500/40 bg-[#1e153d]/90 text-white shadow-xl backdrop-blur-md transition-all duration-200 ${
           canScrollRight
-            ? "opacity-100 hover:border-blue-400 hover:bg-blue-600 hover:scale-105 active:scale-95 cursor-pointer"
+            ? "opacity-100 hover:border-emerald-400 hover:bg-emerald-600 hover:scale-105 active:scale-95 cursor-pointer"
             : "opacity-0 pointer-events-none"
         }`}
         aria-label="Suivant"
@@ -136,7 +136,7 @@ export function ProductCarousel({ products, badge = "Nouveau" }: ProductCarousel
       <div className="mt-3 flex items-center justify-center gap-3">
         <div className="h-1 w-32 sm:w-48 overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-linear-to-r from-blue-600 to-indigo-600 transition-all duration-150"
+            className="h-full rounded-full bg-linear-to-r from-emerald-600 to-indigo-600 transition-all duration-150"
             style={{ width: `${Math.max(15, scrollProgress)}%` }}
           />
         </div>

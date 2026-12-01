@@ -23,7 +23,7 @@ export function ProductCard({ product, badge }: ProductCardProps) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-blue-500/20 bg-[#1c1437]/90 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-2xl hover:shadow-blue-950/60"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-emerald-500/20 bg-[#1c1437]/90 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400/50 hover:shadow-2xl hover:shadow-emerald-950/60"
     >
       {/* Zone Image */}
       <div className="relative aspect-square w-full overflow-hidden bg-[#130d26]">
@@ -36,7 +36,7 @@ export function ProductCard({ product, badge }: ProductCardProps) {
             className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-blue-400/40">
+          <div className="flex h-full w-full items-center justify-center text-emerald-400/40">
             <Package className="h-12 w-12 stroke-[1.2]" />
           </div>
         )}
@@ -44,12 +44,12 @@ export function ProductCard({ product, badge }: ProductCardProps) {
         {/* Badges État / Stock */}
         <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5 z-10">
           {badge && (
-            <span className="rounded-full bg-linear-to-r from-blue-600 to-indigo-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-xs">
+            <span className="rounded-full bg-linear-to-r from-emerald-600 to-indigo-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-xs">
               {badge}
             </span>
           )}
           {product.category && (
-            <span className="rounded-full border border-blue-400/30 bg-blue-950/80 px-2.5 py-0.5 text-[10px] font-bold text-blue-200 shadow-2xs backdrop-blur-xs">
+            <span className="rounded-full border border-emerald-400/30 bg-emerald-950/80 px-2.5 py-0.5 text-[10px] font-bold text-emerald-200 shadow-2xs backdrop-blur-xs">
               {product.category.name}
             </span>
           )}
@@ -76,7 +76,7 @@ export function ProductCard({ product, badge }: ProductCardProps) {
       {/* Contenu Description & Prix */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
-          <h3 className="line-clamp-1 text-sm font-bold text-white transition-colors group-hover:text-blue-300">
+          <h3 className="line-clamp-1 text-sm font-bold text-white transition-colors group-hover:text-emerald-300">
             {product.name}
           </h3>
           <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">
@@ -84,12 +84,12 @@ export function ProductCard({ product, badge }: ProductCardProps) {
           </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-blue-500/15 pt-3">
+        <div className="mt-4 flex items-center justify-between border-t border-emerald-500/15 pt-3">
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-300/60">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300/60">
               {product.variants.length > 1 ? "À partir de" : "Prix"}
             </span>
-            <p className="text-base font-black text-blue-300 sm:text-lg">
+            <p className="text-base font-black text-emerald-300 sm:text-lg">
               {formatPrice(minPrice)}
             </p>
           </div>

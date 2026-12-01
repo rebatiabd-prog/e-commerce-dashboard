@@ -79,7 +79,7 @@ export function CheckoutSummary({
                   <Package className="h-6 w-6 stroke-1" />
                 </div>
               )}
-              <span className="absolute right-0 top-0 rounded-bl-lg bg-blue-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
+              <span className="absolute right-0 top-0 rounded-bl-lg bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
                 x{item.quantity}
               </span>
             </div>
@@ -121,13 +121,13 @@ export function CheckoutSummary({
                 placeholder="Code promotionnel (ex: BIENVENUE10)"
                 value={promoInput}
                 onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs uppercase text-slate-900 placeholder:normal-case focus:border-blue-600 focus:outline-hidden"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-xs uppercase text-slate-900 placeholder:normal-case focus:border-emerald-600 focus:outline-hidden"
               />
             </div>
             <button
               type="submit"
               disabled={isValidating || !promoInput.trim()}
-              className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-blue-700 disabled:opacity-40"
+              className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700 disabled:opacity-40"
             >
               {isValidating ? "..." : "Appliquer"}
             </button>
@@ -163,7 +163,7 @@ export function CheckoutSummary({
 
         <div className="mt-2 flex justify-between border-t border-slate-200/90 pt-3 text-sm font-bold text-slate-900">
           <span>Total à régler</span>
-          <span className="text-base font-black text-blue-600">{formatPrice(totalInCents)}</span>
+          <span className="text-base font-black text-emerald-600">{formatPrice(totalInCents)}</span>
         </div>
       </div>
     </div>

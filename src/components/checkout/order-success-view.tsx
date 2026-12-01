@@ -41,7 +41,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
 
         <div className="mt-6 inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800">
           <span>Numéro de commande :</span>
-          <span className="font-mono text-blue-600">{order.orderNumber}</span>
+          <span className="font-mono text-emerald-600">{order.orderNumber}</span>
         </div>
 
         {/* Badge d'état du paiement */}
@@ -107,7 +107,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
             </div>
             <div className="mt-2 flex justify-between border-t border-slate-100 pt-2 text-sm font-bold text-slate-900">
               <span>Total</span>
-              <span className="text-base font-black text-blue-600">{formatPrice(order.totalInCents)}</span>
+              <span className="text-base font-black text-emerald-600">{formatPrice(order.totalInCents)}</span>
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
                   </p>
                 </div>
               </div>
-              <div className="text-xs font-bold text-blue-600">
+              <div className="text-xs font-bold text-emerald-600">
                 {formatPrice(item.totalPriceInCents)}
               </div>
             </div>
@@ -146,7 +146,7 @@ export function OrderSuccessView({ order }: OrderSuccessViewProps) {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           href={`/track?order=${order.orderNumber}`}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-700"
         >
           <Truck className="h-4 w-4" />
           Suivre mon colis en direct

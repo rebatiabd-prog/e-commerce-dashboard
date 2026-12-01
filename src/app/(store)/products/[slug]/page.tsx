@@ -46,11 +46,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Fil d'ariane / Breadcrumbs */}
       <nav className="mb-6 flex items-center gap-1.5 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-blue-600 transition-colors">
+        <Link href="/" className="hover:text-emerald-600 transition-colors">
           Accueil
         </Link>
         <ChevronRight className="h-3 w-3" />
-        <Link href="/products" className="hover:text-blue-600 transition-colors">
+        <Link href="/products" className="hover:text-emerald-600 transition-colors">
           Boutique
         </Link>
         {product.category && (
@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <ChevronRight className="h-3 w-3" />
             <Link
               href={`/products?category=${product.category.slug}`}
-              className="hover:text-blue-600 transition-colors"
+              className="hover:text-emerald-600 transition-colors"
             >
               {product.category.name}
             </Link>
@@ -87,7 +87,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
             <Link
               href={`/products?category=${product.category?.slug}`}
-              className="text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors"
+              className="text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors"
             >
               Voir la catégorie &rarr;
             </Link>

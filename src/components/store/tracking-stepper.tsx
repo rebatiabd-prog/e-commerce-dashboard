@@ -146,7 +146,7 @@ export function TrackingStepper({ status, carrier, trackingNumber }: TrackingSte
         <div className="absolute left-6 top-6 right-6 hidden sm:block h-0.5 bg-slate-200" />
         {/* Ligne de progression active */}
         <div
-          className="absolute left-6 top-6 hidden sm:block h-0.5 bg-blue-600 transition-all duration-500"
+          className="absolute left-6 top-6 hidden sm:block h-0.5 bg-emerald-600 transition-all duration-500"
           style={{
             width: `${Math.max(0, ((currentStep - 1) / (STEPS.length - 1)) * 100)}%`,
           }}
@@ -160,9 +160,9 @@ export function TrackingStepper({ status, carrier, trackingNumber }: TrackingSte
 
             let circleClass = "border-slate-200 bg-white text-slate-400";
             if (isCompleted) {
-              circleClass = "border-blue-600 bg-blue-600 text-white";
+              circleClass = "border-emerald-600 bg-emerald-600 text-white";
             } else if (isCurrent) {
-              circleClass = "border-blue-600 bg-white text-blue-600 ring-4 ring-blue-100 shadow-sm";
+              circleClass = "border-emerald-600 bg-white text-emerald-600 ring-4 ring-emerald-100 shadow-sm";
             }
 
             return (
@@ -182,7 +182,7 @@ export function TrackingStepper({ status, carrier, trackingNumber }: TrackingSte
                   <h4
                     className={`text-xs font-bold ${
                       isCurrent
-                        ? "text-blue-600"
+                        ? "text-emerald-600"
                         : isCompleted
                         ? "text-slate-900"
                         : "text-slate-400"

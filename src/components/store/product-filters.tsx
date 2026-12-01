@@ -100,7 +100,7 @@ export function ProductFilters({ categories, totalResults }: ProductFiltersProps
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder="Rechercher (RTX, ASUS...)"
-          className="w-full rounded-xl border border-[#3f3d4b] bg-[#222128] py-2.5 pl-10 pr-3 text-xs font-medium text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-blue-500 focus:outline-hidden"
+          className="w-full rounded-xl border border-[#3f3d4b] bg-[#222128] py-2.5 pl-10 pr-3 text-xs font-medium text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-emerald-500 focus:outline-hidden"
         />
       </form>
 
@@ -114,7 +114,7 @@ export function ProductFilters({ categories, totalResults }: ProductFiltersProps
           <select
             value={currentSort}
             onChange={(e) => updateParam({ sort: e.target.value })}
-            className="w-full appearance-none cursor-pointer rounded-xl border border-[#3f3d4b] bg-[#222128] py-2.5 pl-8 pr-8 text-xs font-semibold text-zinc-200 transition-colors hover:border-zinc-500 focus:border-blue-500 focus:outline-hidden"
+            className="w-full appearance-none cursor-pointer rounded-xl border border-[#3f3d4b] bg-[#222128] py-2.5 pl-8 pr-8 text-xs font-semibold text-zinc-200 transition-colors hover:border-zinc-500 focus:border-emerald-500 focus:outline-hidden"
           >
             <option value="newest">Plus récents</option>
             <option value="price_asc">Prix croissant</option>
@@ -138,7 +138,7 @@ export function ProductFilters({ categories, totalResults }: ProductFiltersProps
             placeholder="Min"
             value={minPriceInput}
             onChange={(e) => setMinPriceInput(e.target.value)}
-            className="w-full rounded-lg border border-[#3f3d4b] bg-[#222128] p-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-lg border border-[#3f3d4b] bg-[#222128] p-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
           />
           <span className="text-zinc-500">-</span>
           <input
@@ -147,12 +147,12 @@ export function ProductFilters({ categories, totalResults }: ProductFiltersProps
             placeholder="Max"
             value={maxPriceInput}
             onChange={(e) => setMaxPriceInput(e.target.value)}
-            className="w-full rounded-lg border border-[#3f3d4b] bg-[#222128] p-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-lg border border-[#3f3d4b] bg-[#222128] p-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="w-full rounded-xl border border-blue-500 border-b-[2px] border-b-blue-800 bg-blue-600 px-3 py-2 text-xs font-bold text-white hover:bg-blue-500 active:translate-y-[1px] transition-all cursor-pointer"
+          className="w-full rounded-xl border border-emerald-500 border-b-[2px] border-b-emerald-800 bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-500 active:translate-y-[1px] transition-all cursor-pointer"
         >
           Appliquer le prix
         </button>
@@ -169,7 +169,7 @@ export function ProductFilters({ categories, totalResults }: ProductFiltersProps
             onClick={() => updateParam({ category: "all" })}
             className={`w-full text-left rounded-xl px-3 py-2 text-xs font-bold transition-all cursor-pointer ${
               currentCategory === "all"
-                ? "bg-blue-600 text-white shadow-2xs"
+                ? "bg-emerald-600 text-white shadow-2xs"
                 : "bg-[#222128] text-zinc-300 hover:bg-[#343240] hover:text-white"
             }`}
           >
@@ -182,7 +182,7 @@ export function ProductFilters({ categories, totalResults }: ProductFiltersProps
               onClick={() => updateParam({ category: cat.slug })}
               className={`w-full text-left rounded-xl px-3 py-2 text-xs font-bold transition-all cursor-pointer ${
                 currentCategory === cat.slug
-                  ? "bg-blue-600 text-white shadow-2xs"
+                  ? "bg-emerald-600 text-white shadow-2xs"
                   : "bg-[#222128] text-zinc-300 hover:bg-[#343240] hover:text-white"
               }`}
             >

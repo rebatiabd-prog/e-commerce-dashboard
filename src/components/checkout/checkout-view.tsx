@@ -35,7 +35,7 @@ export function CheckoutView({ initialUser, wilayas = [] }: CheckoutViewProps) {
   if (items.length === 0) {
     return (
       <div className="mx-auto flex max-w-lg flex-col items-center justify-center py-20 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
           <ShoppingBag className="h-8 w-8 stroke-[1.5]" />
         </div>
         <h2 className="mt-4 text-xl font-bold text-slate-900">
@@ -46,7 +46,7 @@ export function CheckoutView({ initialUser, wilayas = [] }: CheckoutViewProps) {
         </p>
         <Link
           href="/products"
-          className="group mt-6 inline-flex items-center gap-2 rounded-xl border border-blue-500 border-b-[3px] border-b-blue-800 bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-blue-500 active:translate-y-[1px] active:border-b"
+          className="group mt-6 inline-flex items-center gap-2 rounded-xl border border-emerald-500 border-b-[3px] border-b-emerald-800 bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-emerald-500 active:translate-y-[1px] active:border-b"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5" />
           <span>Accéder à toute la Boutique</span>

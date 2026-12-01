@@ -20,7 +20,7 @@ export function StoreFooter({ settings }: StoreFooterProps) {
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div>
             <div className="flex items-center gap-2">
-              <div className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg bg-blue-600 text-white shadow-2xs">
+              <div className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg bg-emerald-600 text-white shadow-2xs">
                 {logoUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
@@ -41,11 +41,11 @@ export function StoreFooter({ settings }: StoreFooterProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-300">
-            <Link href="/" className="hover:text-blue-300 transition-colors">Accueil</Link>
-            <Link href="/products" className="hover:text-blue-300 transition-colors">Boutique</Link>
-            <Link href="/configurateur" className="hover:text-blue-300 transition-colors">Configurateur PC</Link>
-            <Link href="/track" className="hover:text-blue-300 transition-colors">Suivi de Commande</Link>
-            <Link href="/account/orders" className="hover:text-blue-300 transition-colors">Mes Commandes</Link>
+            <Link href="/" className="hover:text-emerald-300 transition-colors">Accueil</Link>
+            <Link href="/products" className="hover:text-emerald-300 transition-colors">Boutique</Link>
+            <Link href="/configurateur" className="hover:text-emerald-300 transition-colors">Configurateur PC</Link>
+            <Link href="/track" className="hover:text-emerald-300 transition-colors">Suivi de Commande</Link>
+            <Link href="/account/orders" className="hover:text-emerald-300 transition-colors">Mes Commandes</Link>
           </div>
         </div>
 

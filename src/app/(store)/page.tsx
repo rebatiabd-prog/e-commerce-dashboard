@@ -44,7 +44,7 @@ export default async function HomePage() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#14131a]/95 via-[#14131a]/75 to-transparent" />
 
             <div className="relative z-10 max-w-xl">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
                 TechZone Algérie &bull; Livraison 58 Wilayas
               </p>
               <h2 className="mt-1 text-lg sm:text-2xl font-black tracking-tight text-white">
@@ -53,7 +53,7 @@ export default async function HomePage() {
               <div className="mt-4">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-500 border-b-[3px] border-b-blue-800 bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-blue-500 active:translate-y-[1px] active:border-b"
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-500 border-b-[3px] border-b-emerald-800 bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-emerald-500 active:translate-y-[1px] active:border-b"
                 >
                   <span>Explorer la Boutique</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -76,10 +76,10 @@ export default async function HomePage() {
             </div>
             <Link
               href="/products?sort=newest"
-              className="group inline-flex items-center gap-2 rounded-xl border border-[#4a4759] border-b-[3px] border-b-[#18171f] bg-[#343240] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-zinc-100 shadow-sm transition-all duration-150 hover:bg-[#3d3a4b] hover:border-blue-500/50 hover:text-white active:translate-y-[1px] active:border-b shrink-0"
+              className="group inline-flex items-center gap-2 rounded-xl border border-[#4a4759] border-b-[3px] border-b-[#18171f] bg-[#343240] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-zinc-100 shadow-sm transition-all duration-150 hover:bg-[#3d3a4b] hover:border-emerald-500/50 hover:text-white active:translate-y-[1px] active:border-b shrink-0"
             >
               <span>Voir toutes les nouveautés</span>
-              <ArrowRight className="h-3.5 w-3.5 text-blue-400 transition-transform duration-150 group-hover:translate-x-0.5" />
+              <ArrowRight className="h-3.5 w-3.5 text-emerald-400 transition-transform duration-150 group-hover:translate-x-0.5" />
             </Link>
           </div>
 
@@ -113,7 +113,7 @@ export default async function HomePage() {
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Link
                   href="/configurateur"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-blue-500 border-b-[3px] border-b-blue-800 bg-blue-600 px-6 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-md transition-all duration-150 hover:bg-blue-500 active:translate-y-[1px] active:border-b"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-emerald-500 border-b-[3px] border-b-emerald-800 bg-emerald-600 px-6 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-sm font-bold text-white shadow-md transition-all duration-150 hover:bg-emerald-500 active:translate-y-[1px] active:border-b"
                 >
                   <Cpu className="h-4 w-4 sm:h-5 sm:w-5" />
                   Lancer le Configurateur PC
@@ -127,7 +127,7 @@ export default async function HomePage() {
       <section id="categories" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-300">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
               Sélection Élite &bull; Matériel Recommandé
             </span>
             <h2 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
@@ -136,10 +136,10 @@ export default async function HomePage() {
           </div>
           <Link
             href="/products"
-            className="group inline-flex items-center gap-2 rounded-xl border border-[#4a4759] border-b-[3px] border-b-[#18171f] bg-[#2c2a35] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-zinc-100 shadow-sm transition-all duration-150 hover:bg-[#363342] hover:border-blue-500/50 hover:text-white active:translate-y-[1px] active:border-b shrink-0"
+            className="group inline-flex items-center gap-2 rounded-xl border border-[#4a4759] border-b-[3px] border-b-[#18171f] bg-[#2c2a35] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-zinc-100 shadow-sm transition-all duration-150 hover:bg-[#363342] hover:border-emerald-500/50 hover:text-white active:translate-y-[1px] active:border-b shrink-0"
           >
             <span>Accéder à toute la Boutique</span>
-            <ArrowRight className="h-3.5 w-3.5 text-blue-400 transition-transform duration-150 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3.5 w-3.5 text-emerald-400 transition-transform duration-150 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -147,23 +147,14 @@ export default async function HomePage() {
       </section>
 
       {/* Sélection de Produits Mis en Avant */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-300">
-              Top Ventes & Sélections
-            </span>
-            <h2 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
-              Configurations & Composants Populaires
-            </h2>
-          </div>
-          <Link
-            href="/products"
-            className="group inline-flex items-center gap-2 rounded-xl border border-[#4a4759] border-b-[3px] border-b-[#18171f] bg-[#2c2a35] px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-bold text-zinc-100 shadow-sm transition-all duration-150 hover:bg-[#363342] hover:border-blue-500/50 hover:text-white active:translate-y-[1px] active:border-b shrink-0"
-          >
-            <span>Accéder à toute la Boutique</span>
-            <ArrowRight className="h-3.5 w-3.5 text-blue-400 transition-transform duration-150 group-hover:translate-x-0.5" />
-          </Link>
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+            Top Ventes & Sélections
+          </span>
+          <h2 className="mt-1 text-2xl font-black tracking-tight text-white sm:text-3xl">
+            Configurations & Composants Populaires
+          </h2>
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -176,9 +167,9 @@ export default async function HomePage() {
         <div className="mt-12 flex justify-center">
           <Link
             href="/products"
-            className="group inline-flex items-center gap-3 rounded-xl border border-blue-500 border-b-[4px] border-b-blue-800 bg-blue-600 px-7 py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-lg transition-all duration-150 hover:bg-blue-500 active:translate-y-[2px] active:border-b cursor-pointer"
+            className="group inline-flex items-center gap-3 rounded-xl border border-emerald-500 border-b-[4px] border-b-emerald-800 bg-emerald-600 px-7 py-3.5 text-xs sm:text-sm font-extrabold text-white shadow-lg transition-all duration-150 hover:bg-emerald-500 active:translate-y-[2px] active:border-b cursor-pointer"
           >
-            <ShoppingBag className="h-4 w-4 text-blue-100" />
+            <ShoppingBag className="h-4 w-4 text-emerald-100" />
             <span className="tracking-wide">Accéder à toute la Boutique</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
           </Link>

@@ -72,7 +72,7 @@ export function ConfiguratorSummarySidebar({
     performanceColor = "text-purple-700 bg-purple-50 border border-purple-200";
   } else if (has1440p) {
     performanceTier = "Gaming 1440p / 2K Ultra (144+ FPS)";
-    performanceColor = "text-blue-700 bg-blue-50 border border-blue-200";
+    performanceColor = "text-emerald-700 bg-emerald-50 border border-emerald-200";
   } else if (selectedParts.gpu) {
     performanceTier = "Gaming 1080p Ultra / E-Sport (160+ FPS)";
     performanceColor = "text-emerald-700 bg-emerald-50 border border-emerald-200";
@@ -88,7 +88,7 @@ export function ConfiguratorSummarySidebar({
       {/* En-tête */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">
             Résumé de la configuration
           </span>
           <h3 className="text-base font-black text-slate-900">Votre PC Sur Mesure</h3>
@@ -117,7 +117,7 @@ export function ConfiguratorSummarySidebar({
               key={preset.id}
               type="button"
               onClick={() => onLoadPreset(preset.id)}
-              className="flex items-center justify-between rounded-xl border border-slate-200/90 bg-slate-50/60 p-2.5 text-left transition-all hover:border-blue-500 hover:bg-blue-50/40"
+              className="flex items-center justify-between rounded-xl border border-slate-200/90 bg-slate-50/60 p-2.5 text-left transition-all hover:border-emerald-500 hover:bg-emerald-50/40"
             >
               <div>
                 <span className="block text-xs font-bold text-slate-900">
@@ -127,7 +127,7 @@ export function ConfiguratorSummarySidebar({
                   {preset.subtitle}
                 </span>
               </div>
-              <span className="rounded-md bg-blue-100 px-1.5 py-0.5 text-[9px] font-bold text-blue-800 shrink-0 ml-2">
+              <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold text-emerald-800 shrink-0 ml-2">
                 {preset.targetResolution}
               </span>
             </button>
@@ -139,14 +139,14 @@ export function ConfiguratorSummarySidebar({
       <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5">
         <div className="flex items-center justify-between text-xs font-bold">
           <span className="text-slate-700">Composants requis</span>
-          <span className={isComplete ? "text-emerald-600" : "text-blue-600"}>
+          <span className={isComplete ? "text-emerald-600" : "text-emerald-600"}>
             {requiredFilledCount} / {requiredSlots.length}
           </span>
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
           <div
             className={`h-full transition-all duration-300 ${
-              isComplete ? "bg-emerald-500" : "bg-blue-600"
+              isComplete ? "bg-emerald-500" : "bg-emerald-600"
             }`}
             style={{ width: `${(requiredFilledCount / requiredSlots.length) * 100}%` }}
           />
@@ -178,7 +178,7 @@ export function ConfiguratorSummarySidebar({
 
         <div className="flex items-center justify-between">
           <span className="text-slate-600">Alimentation conseillée</span>
-          <span className="font-bold text-blue-600">{recommendedPsu}W minimum</span>
+          <span className="font-bold text-emerald-600">{recommendedPsu}W minimum</span>
         </div>
 
         {selectedPsuWattage && (
@@ -213,7 +213,7 @@ export function ConfiguratorSummarySidebar({
       <div className="border-t border-slate-100 pt-4">
         <div className="flex items-baseline justify-between mb-3">
           <span className="text-xs font-bold text-slate-500">Total configuration</span>
-          <span className="text-xl font-black text-blue-600">
+          <span className="text-xl font-black text-emerald-600">
             {formatPrice(totalPriceInCents)}
           </span>
         </div>
@@ -222,7 +222,7 @@ export function ConfiguratorSummarySidebar({
           type="button"
           disabled={!isComplete || isSocketMismatch || isAddingToCart}
           onClick={onAddToCart}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-3.5 px-4 text-xs font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3.5 px-4 text-xs font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-emerald-700 disabled:opacity-50 disabled:pointer-events-none"
         >
           <ShoppingCart className="h-4 w-4" />
           <span>
@@ -241,7 +241,7 @@ export function ConfiguratorSummarySidebar({
             <span>Paiement à la livraison dans les 58 Wilayas</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
             <span>Matériel 100% Neuf certifié &amp; Garanti atelier</span>
           </div>
         </div>

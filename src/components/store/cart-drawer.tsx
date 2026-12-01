@@ -113,7 +113,7 @@ export function CartDrawer() {
             </div>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
               <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-300"
+                className="h-full rounded-full bg-emerald-600 transition-all duration-300"
                 style={{ width: `${freeShippingProgress}%` }}
               />
             </div>
@@ -135,7 +135,7 @@ export function CartDrawer() {
                 <Link
                   href="/products"
                   onClick={closeCart}
-                  className="group mt-5 inline-flex items-center gap-2 rounded-xl border border-blue-500 border-b-[3px] border-b-blue-800 bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-blue-500 active:translate-y-[1px] active:border-b"
+                  className="group mt-5 inline-flex items-center gap-2 rounded-xl border border-emerald-500 border-b-[3px] border-b-emerald-800 bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-150 hover:bg-emerald-500 active:translate-y-[1px] active:border-b"
                 >
                   <span>Accéder à la Boutique</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
@@ -224,7 +224,7 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-xs font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:bg-blue-700 active:scale-95"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-xs font-bold text-white shadow-md shadow-emerald-500/20 transition-all hover:bg-emerald-700 active:scale-95"
               >
                 Passer la commande ({formatPrice(subtotalInCents)})
                 <ArrowRight className="h-4 w-4" />

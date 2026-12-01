@@ -20,11 +20,11 @@ export default async function CheckoutPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Fil d'Ariane */}
       <nav className="mb-8 flex items-center gap-1.5 text-xs text-zinc-400">
-        <Link href="/" className="hover:text-blue-600 transition-colors">
+        <Link href="/" className="hover:text-emerald-600 transition-colors">
           Accueil
         </Link>
         <ChevronRight className="h-3 w-3" />
-        <Link href="/products" className="hover:text-blue-600 transition-colors">
+        <Link href="/products" className="hover:text-emerald-600 transition-colors">
           Boutique
         </Link>
         <ChevronRight className="h-3 w-3" />

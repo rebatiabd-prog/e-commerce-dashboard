@@ -294,12 +294,12 @@ export function CheckoutForm({
             onClick={() => setPaymentMethod("CARD")}
             className={`cursor-pointer rounded-2xl border p-4 transition-all ${
               paymentMethod === "CARD"
-                ? "border-blue-600 bg-blue-50/70 text-blue-950 shadow-xs ring-2 ring-blue-500/20"
+                ? "border-emerald-600 bg-emerald-50/70 text-emerald-950 shadow-xs ring-2 ring-emerald-500/20"
                 : "border-slate-200 bg-white hover:border-slate-300 text-slate-800"
             }`}
           >
             <div className="flex items-center justify-between">
-              <CreditCard className={`h-5 w-5 ${paymentMethod === "CARD" ? "text-blue-700" : "text-slate-500"}`} />
+              <CreditCard className={`h-5 w-5 ${paymentMethod === "CARD" ? "text-emerald-700" : "text-slate-500"}`} />
               <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
                 En ligne
               </span>

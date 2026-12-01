@@ -35,7 +35,7 @@ export default async function CustomerOrdersPage() {
         );
       case "PROCESSING":
         return (
-          <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
             En préparation
           </span>
         );
@@ -137,9 +137,9 @@ export default async function CustomerOrdersPage() {
                   {getStatusBadge(order.status)}
                   <Link
                     href={`/track?order=${order.orderNumber}`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 transition-all"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600 transition-all"
                   >
-                    <Truck className="h-3.5 w-3.5 text-blue-600" />
+                    <Truck className="h-3.5 w-3.5 text-emerald-600" />
                     <span>Suivre</span>
                   </Link>
                   <span className="text-sm font-black text-white">
@@ -197,7 +197,7 @@ export default async function CustomerOrdersPage() {
           <div className="mt-6">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-700"
             >
               Découvrir la boutique PC
             </Link>

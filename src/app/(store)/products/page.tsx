@@ -86,7 +86,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               <div className="mt-6">
                 <Link
                   href="/products"
-                  className="inline-flex items-center rounded-xl border border-blue-500 border-b-[3px] border-b-blue-800 bg-blue-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-blue-500 active:translate-y-[1px] active:border-b transition-all"
+                  className="inline-flex items-center rounded-xl border border-emerald-500 border-b-[3px] border-b-emerald-800 bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-500 active:translate-y-[1px] active:border-b transition-all"
                 >
                   Réinitialiser les filtres
                 </Link>

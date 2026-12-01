@@ -48,7 +48,7 @@ export function OrderTrackingCard({ order }: OrderTrackingCardProps) {
       case "CONFIRMEE":
         return {
           label: "Commande confirmée par nos conseillers",
-          className: "bg-blue-50 text-blue-800 border-blue-200",
+          className: "bg-emerald-50 text-emerald-800 border-emerald-200",
         };
       case "EN_PREPARATION":
       case "PROCESSING":
@@ -60,7 +60,7 @@ export function OrderTrackingCard({ order }: OrderTrackingCardProps) {
       case "EXPEDIEE":
         return {
           label: "Colis expédié avec le transporteur",
-          className: "bg-blue-50 text-blue-800 border-blue-200",
+          className: "bg-emerald-50 text-emerald-800 border-emerald-200",
         };
       case "DELIVERED":
       case "LIVREE":
@@ -151,7 +151,7 @@ export function OrderTrackingCard({ order }: OrderTrackingCardProps) {
         {/* Informations Colis & Transporteur */}
         <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-2xs">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider">
-            <Truck className="h-4 w-4 text-blue-600" />
+            <Truck className="h-4 w-4 text-emerald-600" />
             <span>Détails de Livraison & Transport</span>
           </div>
 
@@ -166,7 +166,7 @@ export function OrderTrackingCard({ order }: OrderTrackingCardProps) {
             {order.trackingNumber && (
               <div className="flex justify-between border-b border-slate-100 pb-2.5">
                 <span className="text-slate-500">N° de suivi (Waybill) :</span>
-                <span className="font-mono font-bold text-blue-600">
+                <span className="font-mono font-bold text-emerald-600">
                   {order.trackingNumber}
                 </span>
               </div>
@@ -236,7 +236,7 @@ export function OrderTrackingCard({ order }: OrderTrackingCardProps) {
                   En espèces à la remise du colis
                 </span>
               </div>
-              <span className="text-xl font-black text-blue-600">
+              <span className="text-xl font-black text-emerald-600">
                 {formatPrice(order.totalInCents)}
               </span>
             </div>
@@ -275,9 +275,9 @@ export function OrderTrackingCard({ order }: OrderTrackingCardProps) {
       </div>
 
       {/* Besoin d'aide / Contact direct Call Center */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-blue-100 bg-blue-50/50 p-5 text-xs">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5 text-xs">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
             <HelpCircle className="h-5 w-5" />
           </div>
           <div>
