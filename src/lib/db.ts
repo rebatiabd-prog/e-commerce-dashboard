@@ -8,10 +8,9 @@ import { Pool } from "pg";
  * Strictement conforme aux directives de 'ai-regle.md'.
  */
 const createPrismaClient = () => {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    throw new Error("La variable d'environnement DATABASE_URL est manquante.");
-  }
+  const connectionString =
+    process.env.DATABASE_URL ||
+    "postgresql://postgres:postgres@localhost:5432/postgres";
 
   const isRemoteSsl =
     connectionString.includes("sslmode=require") ||

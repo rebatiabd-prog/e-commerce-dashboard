@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedProducts } from "@/lib/services/product.service";
@@ -57,7 +58,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       {/* Disposition 2 colonnes : Filtres à gauche, Produits à droite */}
       <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start">
         <aside className="lg:col-span-3 lg:sticky lg:top-24">
-          <ProductFilters categories={categories} totalResults={products.length} />
+          <Suspense fallback={null}>
+            <ProductFilters categories={categories} totalResults={products.length} />
+          </Suspense>
         </aside>
 
         <div className="lg:col-span-9">
