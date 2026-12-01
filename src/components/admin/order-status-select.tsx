@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { updateOrderStatusAction } from "@/actions/order.actions";
-import { OrderStatus } from "@prisma/client";
+import type { OrderStatus } from "@prisma/client";
 import { ChevronDown, Loader2 } from "lucide-react";
 
 interface OrderStatusSelectProps {

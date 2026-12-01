@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { shipOrderWithCarrierAction } from "@/actions/carrier.actions";
 import { addToBlacklistAction } from "@/actions/blacklist.actions";
-import { OrderStatus } from "@prisma/client";
+import type { OrderStatus } from "@prisma/client";
 import {
   Truck,
   Printer,

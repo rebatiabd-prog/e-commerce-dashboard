@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { createCouponAction } from "@/actions/coupon.actions";
 import { Plus, X, Tag, Loader2, ChevronDown } from "lucide-react";
-import { DiscountType } from "@prisma/client";
+import type { DiscountType } from "@prisma/client";
 
 export function CreateCouponModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +12,7 @@ export function CreateCouponModal() {
 
   const [code, setCode] = useState("");
   const [description, setDescription] = useState("");
-  const [discountType, setDiscountType] = useState<DiscountType>(DiscountType.PERCENTAGE);
+  const [discountType, setDiscountType] = useState<DiscountType>("PERCENTAGE");
   const [discountValue, setDiscountValue] = useState("");
   const [minOrderEuros, setMinOrderEuros] = useState("");
   const [maxUses, setMaxUses] = useState("");
