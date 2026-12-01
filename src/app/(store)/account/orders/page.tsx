@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireAuth } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
 import { getCustomerOrders } from "@/lib/services/order.service";
 import { formatPrice } from "@/lib/utils";
 import {
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default async function CustomerOrdersPage() {
-  const user = await requireAuth();
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login?from=/account/orders");
+  }
   const orders = await getCustomerOrders(user.id).catch(() => []);
 
   const getStatusBadge = (status: string) => {
