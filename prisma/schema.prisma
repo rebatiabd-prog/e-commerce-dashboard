@@ -1,0 +1,232 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  ADMIN
+  CUSTOMER
+}
+
+enum OrderStatus {
+  PENDING
+  A_CONFIRMER
+  INJOIGNABLE
+  CONFIRMEE
+  EN_PREPARATION
+  PROCESSING
+  SHIPPED
+  EXPEDIEE
+  DELIVERED
+  LIVREE
+  RETOURNEE
+  CANCELLED
+  REFUNDED
+  PAID
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_AMOUNT
+}
+
+enum PaymentMethod {
+  CARD
+  CASH_ON_DELIVERY
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String?
+  passwordHash String?
+  role         Role      @default(CUSTOMER)
+  orders       Order[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([email])
+  @@index([role])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  imageUrl    String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([slug])
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  name             String
+  slug             String           @unique
+  description      String
+  images           String[]
+  basePriceInCents Int              // Prix de base en centimes (ex: 2999 pour 29.99€)
+  isPublished      Boolean          @default(true)
+  categoryId       String
+  category         Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  variants         ProductVariant[]
+  orderItems       OrderItem[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([categoryId])
+  @@index([isPublished])
+  @@index([slug])
+}
+
+model ProductVariant {
+  id           String      @id @default(cuid())
+  productId    String
+  product      Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku          String      @unique // SKU unique (ex: "TSHIRT-BLK-L")
+  name         String      // Nom complet de la variante (ex: "Noir / L")
+  size         String?     // Taille (ex: "S", "M", "L", "XL", "42")
+  color        String?     // Couleur (ex: "Noir", "Blanc", "Bleu Marine")
+  colorHex     String?     // Code Hex pour UI pastille (ex: "#000000")
+  priceInCents Int         // Prix spécifique de cette variante en centimes
+  stock        Int         @default(0) // Stock séparé et atomique pour cette variante
+  images       String[]    // Visuels spécifiques à la déclinaison
+  isAvailable  Boolean     @default(true)
+  orderItems   OrderItem[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([productId])
+  @@index([stock])
+  @@index([sku])
+}
+
+model Coupon {
+  id                   String       @id @default(cuid())
+  code                 String       @unique // Code promo en majuscules (ex: "BIENVENUE10")
+  description          String?
+  discountType         DiscountType
+  discountValue        Int          // Si PERCENTAGE: 10 pour 10%. Si FIXED_AMOUNT: centimes (ex: 1000 pour 10.00€)
+  minOrderAmountInCents Int         @default(0) // Montant minimum d'achat en centimes
+  maxUses              Int?         // Nombre maximal d'utilisations (null = illimité)
+  usedCount            Int          @default(0) // Compteur d'utilisations réelles
+  startDate            DateTime?
+  endDate              DateTime?
+  isActive             Boolean      @default(true)
+  orders               Order[]
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  @@index([code])
+  @@index([isActive])
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  orderNumber           String      @unique // Identifiant humain (ex: "ORD-20261124-7X8K")
+  userId                String?
+  user                  User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerEmail         String
+  customerName          String
+  customerPhone         String      @default("") // Numéro algérien pour confirmation et livraison
+  shippingAddress       String
+  shippingCity          String?
+  shippingPostalCode    String?
+  shippingCountry       String?     @default("Algérie")
+  wilaya                String?     // Code ou nom de la Wilaya (ex: "16 - Alger")
+  commune               String?     // Nom de la commune (ex: "Bab Ezzouar")
+  deliveryType          String      @default("HOME") // "HOME" (Domicile) ou "DESK" (Bureau / Stop Desk)
+  confirmationNotes     String?     // Historique ou note du call center
+  carrier               String?     // "YALIDINE", "ZR_EXPRESS", "MAYSTRO", "MANUAL"
+  trackingNumber        String?     // Ex: "YAL-DZ-8923412"
+  trackingUrl           String?     // URL de suivi officielle
+  status                OrderStatus @default(A_CONFIRMER)
+  paymentMethod         PaymentMethod @default(CASH_ON_DELIVERY)
+  subtotalInCents       Int         // Sous-total brut en centimes
+  discountInCents       Int         @default(0) // Réduction appliquée en centimes
+  shippingInCents       Int         @default(0) // Frais de port en centimes
+  totalInCents          Int         // Total exact payé en centimes (subtotal - discount + shipping)
+  couponId              String?
+  coupon                Coupon?     @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?     @unique
+  items                 OrderItem[]
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([customerEmail])
+  @@index([orderNumber])
+}
+
+model OrderItem {
+  id               String         @id @default(cuid())
+  orderId          String
+  order            Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product        @relation(fields: [productId], references: [id])
+  variantId        String
+  variant          ProductVariant @relation(fields: [variantId], references: [id])
+  productName      String         // Snapshot figé au moment de la commande
+  variantName      String         // Snapshot figé (ex: "Noir / L")
+  sku              String         // Snapshot figé du SKU
+  unitPriceInCents Int            // Prix unitaire exact en centimes au moment de l'achat
+  quantity         Int            // Quantité commandée
+  totalPriceInCents Int           // = quantity * unitPriceInCents (en centimes)
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([variantId])
+}
+
+model StoreSettings {
+  id                  String   @id @default("default")
+  companyName         String   @default("Atelier Senior")
+  logoUrl             String?
+  contactEmail        String?  @default("contact@ecommerce-senior.fr")
+  contactPhone        String?  @default("+213 555 12 34 56")
+  freeShippingInCents Int      @default(1000000) // 10 000 DA
+  description         String?  @default("Boutique e-commerce haut de gamme et confection d'exception.")
+  defaultCarrier      String?  @default("YALIDINE")
+  yalidineApiKey      String?
+  yalidineApiToken     String?
+  zrApiKey            String?
+  fromWilaya          String?  @default("16 - Alger")
+  fromCommune         String?  @default("Hydra")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model WilayaShipping {
+  id                 Int      @id // Code numérique 1 à 58
+  code               String   @unique // "01", "02", ..., "16", ..., "58"
+  name               String   // "Adrar", "Alger", "Oran", etc.
+  homePriceInCents   Int      @default(60000) // 600 DA à domicile
+  deskPriceInCents   Int      @default(35000) // 350 DA au bureau Stop Desk
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([code])
+  @@index([isActive])
+}
+
+model BlacklistedPhone {
+  id           String   @id @default(cuid())
+  phone        String   @unique // Numéro normalisé (ex: "213550123456")
+  displayPhone String   // Format lisible (ex: "0550 12 34 56")
+  reason       String   // Motif (ex: "Colis refusé 2 fois", "Fausse commande")
+  blockedCount Int      @default(0) // Nombre de commandes bloquées
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([phone])
+}
+
